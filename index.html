@@ -1,0 +1,135 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Tu Tienda de Confianza</title>
+  <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+
+  <!-- Barra lateral -->
+  <aside class="sidebar">
+    <ul>
+      <li><a href="#inicio">Inicio</a></li>
+      <li><a href="#acerca">Acerca de</a></li>
+      <li><a href="#producto">Producto</a></li>
+      <li><a href="#formulario">Formulario</a></li>
+      <li><a href="#contacto">Contacto</a></li>
+    </ul>
+  </aside>
+
+  <!-- Contenido principal -->
+  <div class="content">
+    <!-- Encabezado -->
+    <header>
+      <h1>TU TIENDA DE CONFIANZA</h1>
+      <!-- Imagen real desde carpeta Imagenes -->
+      <img src="Imagenes/tienda.jpg" alt="Tienda de productos" class="imagen-header">
+    </header>
+
+    <!-- Sección Inicio -->
+    <section id="inicio" class="seccion">
+      <h2>Inicio</h2>
+      <p>Bienvenido a Tu Tienda de Confianza, donde la moda se une con tu vida.</p>
+      <p>Explora nuestras colecciones de ropa para hombres y mujeres, cada prenda está creada con amor y estilo.</p>
+      <p>Nuestras tendencias buscan realzar tu personalidad y acompañarte en cada momento de tu día.</p>
+      <p>¡Encuentra tu próximo look con nosotros!</p>
+    </section>
+
+    <!-- Sección Acerca de -->
+    <section id="acerca" class="seccion">
+      <h2>Acerca de</h2>
+      <p>En Tu Tienda de Confianza creemos que vestirse es una forma de expresión.</p>
+      <p>Nuestras prendas combinan calidad, comodidad y diseño único.</p>
+      <p>Queremos que cada cliente se sienta increíble con su estilo propio.</p>
+    </section>
+
+    <!-- Sección Producto -->
+    <section id="producto" class="seccion">
+      <h2>Producto</h2>
+      <form action="procesar.jsp" method="post" id="formulario" onsubmit="return validarFormulario()">
+        <table>
+          <tr><th>Producto</th><th>Cantidad</th></tr>
+          <tr>
+            <td>
+              <select name="producto1" id="producto1" required>
+                <option value="">Select</option>
+                <option value="12.50">Camiseta</option>
+                <option value="8.75">Gorra</option>
+                <option value="15.00">Pantalón</option>
+                <option value="6.25">Bufanda</option>
+                <option value="10.00">Zapatos</option>
+              </select>
+            </td>
+            <td><input type="number" name="cantidad1" min="1" required></td>
+          </tr>
+          <tr>
+            <td>
+              <select name="producto2" id="producto2" required>
+                <option value="">Select</option>
+                <option value="12.50">Camiseta</option>
+                <option value="8.75">Gorra</option>
+                <option value="15.00">Pantalón</option>
+                <option value="6.25">Bufanda</option>
+                <option value="10.00">Zapatos</option>
+              </select>
+            </td>
+            <td><input type="number" name="cantidad2" min="1" required></td>
+          </tr>
+          <tr>
+            <td>
+              <select name="producto3" id="producto3" required>
+                <option value="">Select</option>
+                <option value="12.50">Camiseta</option>
+                <option value="8.75">Gorra</option>
+                <option value="15.00">Pantalón</option>
+                <option value="6.25">Bufanda</option>
+                <option value="10.00">Zapatos</option>
+              </select>
+            </td>
+            <td><input type="number" name="cantidad3" min="1" required></td>
+          </tr>
+        </table>
+
+        <!-- Datos del comprador -->
+        <div class="form-comprador">
+          <h3>Datos del comprador</h3>
+          <label for="cedula">Cédula</label>
+          <input type="text" name="cedula" id="cedula" pattern="[0-9]+" required placeholder="Ingrese su cédula">
+
+          <label for="nombre">Apellidos y nombres</label>
+          <input type="text" name="nombre" id="nombre" required placeholder="Ingrese su nombre completo">
+
+          <label for="fecha">Fecha de compra</label>
+          <input type="date" name="fecha" id="fecha" required>
+
+          <div class="botones">
+            <input type="submit" value="Procesar compra">
+            <input type="reset" value="Cancelar compra">
+          </div>
+        </div>
+      </form>
+    </section>
+
+    <!-- Pie de página -->
+    <footer id="contacto">
+      <p>Tu Tienda de Confianza ©2025 Erick Cajas – 0998932155 –  escajas1@espe.edu.ec</p>
+    </footer>
+  </div>
+
+  <script>
+    function validarFormulario() {
+      const p1 = document.getElementById("producto1").value;
+      const p2 = document.getElementById("producto2").value;
+      const p3 = document.getElementById("producto3").value;
+
+      if (p1 === "" || p2 === "" || p3 === "") {
+        alert("Debe seleccionar los 3 productos antes de procesar la compra.");
+        return false;
+      }
+      return true;
+    }
+  </script>
+</body>
+</html>
